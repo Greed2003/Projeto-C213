@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>1180</width><height>760</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>C213 - Identificação de Sistemas e Controle PID - Grupo 8</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayoutRoot">
+    <item>
+     <widget class="QLabel" name="labelTitulo">
+      <property name="text">
+       <string>Projeto Prático C213 - Identificação de Processos e Sintonia de Controladores PID</string>
+      </property>
+      <property name="alignment"><set>Qt::AlignCenter</set></property>
+      <property name="styleSheet">
+       <string>font-size: 18px; font-weight: bold; padding: 8px;</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex"><number>0</number></property>
+      <widget class="QWidget" name="tabInicio">
+       <attribute name="title"><string>Início</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutInicio">
+        <item>
+         <widget class="QTextBrowser" name="textInicio">
+          <property name="html">
+           <string>&lt;h2&gt;Projeto Controle PID - Grupo 8&lt;/h2&gt;
+&lt;p&gt;Aplicação em Python com interface feita em PyQt5 e arquivo .ui do Qt Designer.&lt;/p&gt;
+&lt;p&gt;Fluxo do projeto: carregar dataset .mat, identificar modelo FOPDT, comparar Smith/Sundaresan, sintonizar PID pelos métodos do Grupo 8 e visualizar a resposta em malha fechada.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Métodos do Grupo 8: CHR com 20% de sobresinal e Cohen-Coon (CC).&lt;/li&gt;
+&lt;li&gt;Modelo: G(s)=k/(tau*s+1)*exp(-theta*s).&lt;/li&gt;
+&lt;li&gt;Biblioteca de controle: python-control.&lt;/li&gt;
+&lt;/ul&gt;</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabIdentificacao">
+       <attribute name="title"><string>Identificação</string></attribute>
+       <layout class="QHBoxLayout" name="horizontalLayoutIdent">
+        <item stretch="3">
+         <widget class="QWidget" name="plotIdentWidget" native="true"/>
+        </item>
+        <item stretch="2">
+         <layout class="QVBoxLayout" name="verticalLayoutIdentControls">
+          <item>
+           <widget class="QPushButton" name="btnCarregar">
+            <property name="text"><string>Carregar Dataset .mat</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnIdentificar">
+            <property name="text"><string>Identificar Sistema</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="tableIdentificacao"/>
+          </item>
+          <item>
+           <layout class="QFormLayout" name="formIdent">
+            <item row="0" column="0"><widget class="QLabel" name="labelMetodoIdent"><property name="text"><string>Método:</string></property></widget></item>
+            <item row="0" column="1"><widget class="QComboBox" name="comboMetodoIdent"/></item>
+            <item row="1" column="0"><widget class="QLabel" name="labelK"><property name="text"><string>k:</string></property></widget></item>
+            <item row="1" column="1"><widget class="QLineEdit" name="editK"><property name="readOnly"><bool>true</bool></property></widget></item>
+            <item row="2" column="0"><widget class="QLabel" name="labelTau"><property name="text"><string>tau [s]:</string></property></widget></item>
+            <item row="2" column="1"><widget class="QLineEdit" name="editTau"><property name="readOnly"><bool>true</bool></property></widget></item>
+            <item row="3" column="0"><widget class="QLabel" name="labelTheta"><property name="text"><string>theta [s]:</string></property></widget></item>
+            <item row="3" column="1"><widget class="QLineEdit" name="editTheta"><property name="readOnly"><bool>true</bool></property></widget></item>
+            <item row="4" column="0"><widget class="QLabel" name="labelEQM"><property name="text"><string>EQM:</string></property></widget></item>
+            <item row="4" column="1"><widget class="QLineEdit" name="editEQM"><property name="readOnly"><bool>true</bool></property></widget></item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnExportIdent">
+            <property name="text"><string>Exportar gráfico de identificação</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="statusLabel">
+            <property name="text"><string>Status: aguardando dataset.</string></property>
+            <property name="wordWrap"><bool>true</bool></property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabControle">
+       <attribute name="title"><string>Controle PID</string></attribute>
+       <layout class="QHBoxLayout" name="horizontalLayoutControle">
+        <item stretch="3">
+         <widget class="QWidget" name="plotControlWidget" native="true"/>
+        </item>
+        <item stretch="2">
+         <layout class="QVBoxLayout" name="verticalLayoutControleControls">
+          <item>
+           <widget class="QGroupBox" name="groupSintonia">
+            <property name="title"><string>Seleção de Sintonia</string></property>
+            <layout class="QVBoxLayout" name="verticalLayoutSintonia">
+             <item>
+              <layout class="QHBoxLayout" name="horizontalLayoutRadios">
+               <item><widget class="QRadioButton" name="radioMetodo"><property name="text"><string>Método</string></property><property name="checked"><bool>true</bool></property></widget></item>
+               <item><widget class="QRadioButton" name="radioManual"><property name="text"><string>Manual</string></property></widget></item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QComboBox" name="comboMetodoControle">
+               <item><property name="text"><string>CHR com 20% de sobresinal</string></property></item>
+               <item><property name="text"><string>Cohen-Coon (CC)</string></property></item>
+              </widget>
+             </item>
+             <item>
+              <layout class="QFormLayout" name="formManual">
+               <item row="0" column="0"><widget class="QLabel" name="labelKpManual"><property name="text"><string>Kp manual:</string></property></widget></item>
+               <item row="0" column="1"><widget class="QDoubleSpinBox" name="editKpManual"><property name="decimals"><number>4</number></property><property name="maximum"><double>9999.000000000000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>1.000000000000000</double></property></widget></item>
+               <item row="1" column="0"><widget class="QLabel" name="labelTiManual"><property name="text"><string>Ti manual:</string></property></widget></item>
+               <item row="1" column="1"><widget class="QDoubleSpinBox" name="editTiManual"><property name="decimals"><number>4</number></property><property name="maximum"><double>9999.000000000000000</double></property><property name="singleStep"><double>0.500000000000000</double></property><property name="value"><double>10.000000000000000</double></property></widget></item>
+               <item row="2" column="0"><widget class="QLabel" name="labelTdManual"><property name="text"><string>Td manual:</string></property></widget></item>
+               <item row="2" column="1"><widget class="QDoubleSpinBox" name="editTdManual"><property name="decimals"><number>4</number></property><property name="maximum"><double>9999.000000000000000</double></property><property name="singleStep"><double>0.100000000000000</double></property><property name="value"><double>0.000000000000000</double></property></widget></item>
+              </layout>
+             </item>
+             <item>
+              <layout class="QFormLayout" name="formControleParametros">
+               <item row="0" column="0"><widget class="QLabel" name="labelModeloIdent"><property name="text"><string>Modelo identificado:</string></property></widget></item>
+               <item row="0" column="1"><widget class="QComboBox" name="comboModeloControle"/></item>
+               <item row="1" column="0"><widget class="QLabel" name="labelSetpoint"><property name="text"><string>SetPoint:</string></property></widget></item>
+               <item row="1" column="1"><widget class="QDoubleSpinBox" name="editSetpoint"><property name="decimals"><number>3</number></property><property name="maximum"><double>10000.000000000000000</double></property><property name="singleStep"><double>1.000000000000000</double></property><property name="value"><double>45.000000000000000</double></property></widget></item>
+               <item row="2" column="0"><widget class="QLabel" name="labelPade"><property name="text"><string>Ordem Padé:</string></property></widget></item>
+               <item row="2" column="1"><widget class="QComboBox" name="comboPade"><item><property name="text"><string>1</string></property></item><item><property name="text"><string>2</string></property></item><item><property name="text"><string>3</string></property></item></widget></item>
+              </layout>
+             </item>
+             <item><widget class="QPushButton" name="btnSintonizar"><property name="text"><string>Sintonizar e Simular</string></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="groupPID">
+            <property name="title"><string>Parâmetros e Métricas</string></property>
+            <layout class="QFormLayout" name="formPID">
+             <item row="0" column="0"><widget class="QLabel" name="labelKp"><property name="text"><string>Kp:</string></property></widget></item>
+             <item row="0" column="1"><widget class="QLineEdit" name="editKp"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="1" column="0"><widget class="QLabel" name="labelTi"><property name="text"><string>Ti:</string></property></widget></item>
+             <item row="1" column="1"><widget class="QLineEdit" name="editTi"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="2" column="0"><widget class="QLabel" name="labelTd"><property name="text"><string>Td:</string></property></widget></item>
+             <item row="2" column="1"><widget class="QLineEdit" name="editTd"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="3" column="0"><widget class="QLabel" name="labelKi"><property name="text"><string>Ki:</string></property></widget></item>
+             <item row="3" column="1"><widget class="QLineEdit" name="editKi"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="4" column="0"><widget class="QLabel" name="labelKd"><property name="text"><string>Kd:</string></property></widget></item>
+             <item row="4" column="1"><widget class="QLineEdit" name="editKd"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="5" column="0"><widget class="QLabel" name="labelTr"><property name="text"><string>tr:</string></property></widget></item>
+             <item row="5" column="1"><widget class="QLineEdit" name="editTr"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="6" column="0"><widget class="QLabel" name="labelTs"><property name="text"><string>ts:</string></property></widget></item>
+             <item row="6" column="1"><widget class="QLineEdit" name="editTs"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="7" column="0"><widget class="QLabel" name="labelMp"><property name="text"><string>Mp:</string></property></widget></item>
+             <item row="7" column="1"><widget class="QLineEdit" name="editMp"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="8" column="0"><widget class="QLabel" name="labelErro"><property name="text"><string>Erro regime MF:</string></property></widget></item>
+             <item row="8" column="1"><widget class="QLineEdit" name="editErroRegime"><property name="readOnly"><bool>true</bool></property></widget></item>
+             <item row="9" column="0"><widget class="QLabel" name="labelErroAberta"><property name="text"><string>Erro regime MA:</string></property></widget></item>
+             <item row="9" column="1"><widget class="QLineEdit" name="editErroRegimeAberta"><property name="readOnly"><bool>true</bool></property></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item><widget class="QLabel" name="labelEstabilidade"><property name="text"><string>Estabilidade: aguardando sintonia.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+          <item><widget class="QPushButton" name="btnExportControl"><property name="text"><string>Exportar gráfico do controle</string></property></widget></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabGraficos">
+       <attribute name="title"><string>Gráficos</string></attribute>
+       <layout class="QHBoxLayout" name="horizontalLayoutGraficos">
+        <item stretch="3">
+         <widget class="QWidget" name="plotGraficoWidget" native="true"/>
+        </item>
+        <item stretch="2">
+         <layout class="QVBoxLayout" name="verticalLayoutGraficosControls">
+          <item>
+           <widget class="QGroupBox" name="groupGraficoParametros">
+            <property name="title"><string>Comparação dos métodos</string></property>
+            <layout class="QFormLayout" name="formGraficos">
+             <item row="0" column="0"><widget class="QLabel" name="labelModeloGrafico"><property name="text"><string>Modelo identificado:</string></property></widget></item>
+             <item row="0" column="1"><widget class="QComboBox" name="comboModeloGrafico"/></item>
+             <item row="1" column="0"><widget class="QLabel" name="labelSetpointGrafico"><property name="text"><string>SetPoint:</string></property></widget></item>
+             <item row="1" column="1"><widget class="QDoubleSpinBox" name="editSetpointGrafico"><property name="decimals"><number>3</number></property><property name="maximum"><double>10000.000000000000000</double></property><property name="singleStep"><double>1.000000000000000</double></property><property name="value"><double>45.000000000000000</double></property></widget></item>
+             <item row="2" column="0"><widget class="QLabel" name="labelPadeGrafico"><property name="text"><string>Ordem Padé:</string></property></widget></item>
+             <item row="2" column="1"><widget class="QComboBox" name="comboPadeGrafico"><item><property name="text"><string>1</string></property></item><item><property name="text"><string>2</string></property></item><item><property name="text"><string>3</string></property></item></widget></item>
+            </layout>
+           </widget>
+          </item>
+          <item><widget class="QPushButton" name="btnCompararMetodos"><property name="text"><string>Atualizar comparação</string></property></widget></item>
+          <item><widget class="QTableWidget" name="tableComparacao"/></item>
+          <item><widget class="QTextEdit" name="textResumoGraficos"><property name="readOnly"><bool>true</bool></property><property name="plainText"><string>Resumo da comparação será exibido aqui.</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnExportGraficos"><property name="text"><string>Exportar gráfico comparativo</string></property></widget></item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabBases">
+       <attribute name="title"><string>Bases usadas</string></attribute>
+       <layout class="QVBoxLayout" name="verticalLayoutBases">
+        <item><widget class="QTextBrowser" name="textBases"/></item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
